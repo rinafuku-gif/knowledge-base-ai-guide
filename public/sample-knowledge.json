@@ -1,0 +1,50 @@
+[
+  {
+    "id": "arrival",
+    "locale": "ja",
+    "title": "チェックイン",
+    "keywords": ["到着", "入口", "チェックイン", "荷物"],
+    "content": "Sample Lodgeのチェックインは15時以降です。入口の案内は予約時に共有された公開用ガイドを確認してください。早く到着した場合は、建物へ入らず指定の待合場所をご利用ください。",
+    "visibility": "public"
+  },
+  {
+    "id": "quiet-hours",
+    "locale": "ja",
+    "title": "静かな時間",
+    "keywords": ["夜", "騒音", "ルール", "静か"],
+    "content": "21時から翌朝7時までは静かな時間です。屋外と共用部では会話や音量を控え、近隣への配慮をお願いします。",
+    "visibility": "public"
+  },
+  {
+    "id": "walk",
+    "locale": "ja",
+    "title": "周辺の散歩",
+    "keywords": ["周辺", "散歩", "公園", "朝"],
+    "content": "朝は水辺の遊歩道を歩く架空のモデルコースがおすすめです。現地の標識と天候を確認し、立入禁止区域には入らないでください。",
+    "visibility": "public"
+  },
+  {
+    "id": "safety",
+    "locale": "ja",
+    "title": "安全上の注意",
+    "keywords": ["緊急", "安全", "火災", "避難"],
+    "content": "危険を感じた場合は、まず安全な場所へ移動し、現地の公的な緊急窓口へ連絡してください。このデモは緊急対応の代わりにはなりません。",
+    "visibility": "public"
+  },
+  {
+    "id": "arrival-en",
+    "locale": "en",
+    "title": "Check-in",
+    "keywords": ["arrival", "entrance", "luggage"],
+    "content": "Check-in at Sample Lodge starts at 3 p.m. Follow the public arrival guide shared with the sample reservation. Do not enter restricted areas.",
+    "visibility": "public"
+  },
+  {
+    "id": "internal-example",
+    "locale": "ja",
+    "title": "非公開例",
+    "keywords": ["internal"],
+    "content": "この項目はvisibilityフィルターのテスト用で、検索結果には表示されません。",
+    "visibility": "internal"
+  }
+]

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Sample Knowledge Guide</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="eyebrow">LOCAL KNOWLEDGE DEMO</p>
+        <h1 id="guide-title">Sample Knowledge Guide</h1>
+        <p>架空の公開情報だけを検索する、外部通信なしのガイドです。</p>
+      </header>
+      <main>
+        <form id="guide-form" class="ask">
+          <label for="question">質問</label>
+          <div class="input-row">
+            <input
+              id="question"
+              name="question"
+              autocomplete="off"
+              placeholder="チェックインや設備について質問"
+              maxlength="400"
+              required
+            />
+            <button type="submit">調べる</button>
+          </div>
+        </form>
+        <section class="suggestions" aria-label="質問例">
+          <button type="button" data-question="チェックイン方法">チェックイン</button>
+          <button type="button" data-question="静かに過ごす時間">ハウスルール</button>
+          <button type="button" data-question="近くの散歩">周辺案内</button>
+        </section>
+        <section id="answer-card" class="answer-card" aria-live="polite">
+          <p class="answer-label">GUIDE</p>
+          <p id="answer">質問を入力すると、ローカルのサンプルナレッジから回答候補を表示します。</p>
+          <ul id="sources" class="sources"></ul>
+        </section>
+      </main>
+      <footer>
+        <span id="mode">MODE: LOCAL</span>
+        <span>PUBLIC SAMPLE DATA ONLY</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
