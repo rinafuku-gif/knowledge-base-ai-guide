@@ -81,6 +81,28 @@ main {
   font-weight: 650;
 }
 
+.form-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ask .locale-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-right: 0.2rem;
+}
+
+select {
+  border: 1px solid #ced9d2;
+  border-radius: 0.45rem;
+  padding: 0.25rem 0.4rem;
+  color: #17211c;
+  background: #fbfdfb;
+}
+
 .input-row {
   display: flex;
   gap: 0.65rem;
@@ -152,6 +174,12 @@ button:hover { background: #244431; }
   list-style: none;
 }
 
+.result-summary {
+  margin: 1.1rem 0 -1rem;
+  color: #64776c;
+  font-size: 0.78rem;
+}
+
 .sources li {
   border-radius: 999px;
   padding: 0.35rem 0.7rem;
@@ -172,6 +200,7 @@ footer {
 @media (max-width: 580px) {
   .page { width: min(100% - 1rem, 920px); padding-top: 2rem; }
   .input-row { flex-direction: column; }
+  .form-labels { align-items: flex-start; flex-direction: column; gap: 0.3rem; }
   .input-row button { width: 100%; }
   footer { align-items: flex-start; flex-direction: column; gap: 0.35rem; }
 }

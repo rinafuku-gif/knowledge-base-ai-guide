@@ -18,11 +18,13 @@ function tokens(value: string): string[] {
   return [...output].filter((token) => token.length > 1)
 }
 
-function scoreEntry(entry: KnowledgeEntry, queryTokens: string[]): number {
+function scoreEntry(entry: KnowledgeEntry, query: string, queryTokens: string[]): number {
   const title = normalize(entry.title)
   const keywords = entry.keywords.map(normalize)
   const content = normalize(entry.content)
   let score = 0
+  if (query.length > 1 && title.includes(query)) score += 12
+  if (query.length > 1 && keywords.some((keyword) => keyword.includes(query))) score += 8
   for (const token of queryTokens) {
     if (title.includes(token)) score += 6
     if (keywords.some((keyword) => keyword.includes(token) || token.includes(keyword))) score += 4
@@ -41,7 +43,7 @@ export function rankEntries(
   if (!queryTokens.length) return []
   return entries
     .filter((entry) => entry.visibility === 'public' && entry.locale === locale)
-    .map((entry) => ({ entry, score: scoreEntry(entry, queryTokens) }))
+    .map((entry) => ({ entry, score: scoreEntry(entry, normalize(query), queryTokens) }))
     .filter((item) => item.score > 0)
     .sort((left, right) => right.score - left.score || left.entry.title.localeCompare(right.entry.title))
     .slice(0, limit)

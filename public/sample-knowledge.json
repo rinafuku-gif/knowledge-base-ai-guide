@@ -40,6 +40,22 @@
     "visibility": "public"
   },
   {
+    "id": "quiet-hours-en",
+    "locale": "en",
+    "title": "Quiet hours",
+    "keywords": ["night", "noise", "rules", "quiet"],
+    "content": "Please keep noise low in shared and outdoor areas from 9 p.m. to 7 a.m. This sample guidance is intended to protect the experience of nearby guests and residents.",
+    "visibility": "public"
+  },
+  {
+    "id": "walk-en",
+    "locale": "en",
+    "title": "Morning walk",
+    "keywords": ["walk", "park", "morning", "nearby"],
+    "content": "The sample morning route follows a waterside footpath. Check local signs and weather conditions, and do not enter restricted areas.",
+    "visibility": "public"
+  },
+  {
     "id": "internal-example",
     "locale": "ja",
     "title": "非公開例",

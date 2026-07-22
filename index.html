@@ -15,7 +15,15 @@
       </header>
       <main>
         <form id="guide-form" class="ask">
-          <label for="question">質問</label>
+          <div class="form-labels">
+            <label for="question">質問</label>
+            <label class="locale-label" for="locale">Language
+              <select id="locale" name="locale">
+                <option value="ja">日本語</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+          </div>
           <div class="input-row">
             <input
               id="question"
@@ -32,10 +40,12 @@
           <button type="button" data-question="チェックイン方法">チェックイン</button>
           <button type="button" data-question="静かに過ごす時間">ハウスルール</button>
           <button type="button" data-question="近くの散歩">周辺案内</button>
+          <button type="button" data-question="check-in" data-locale="en">Check-in (EN)</button>
         </section>
         <section id="answer-card" class="answer-card" aria-live="polite">
           <p class="answer-label">GUIDE</p>
           <p id="answer">質問を入力すると、ローカルのサンプルナレッジから回答候補を表示します。</p>
+          <p id="result-summary" class="result-summary"></p>
           <ul id="sources" class="sources"></ul>
         </section>
       </main>
