@@ -1,6 +1,6 @@
 import './style.css'
 import { answerQuery } from './search'
-import type { KnowledgeEntry } from './types'
+import type { KnowledgeEntry, Locale } from './types'
 
 function requiredElement<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector)
@@ -12,8 +12,10 @@ const form = requiredElement<HTMLFormElement>('#guide-form')
 const question = requiredElement<HTMLInputElement>('#question')
 const answer = requiredElement<HTMLElement>('#answer')
 const sources = requiredElement<HTMLUListElement>('#sources')
+const resultSummary = requiredElement<HTMLElement>('#result-summary')
 const title = requiredElement<HTMLElement>('#guide-title')
 const mode = requiredElement<HTMLElement>('#mode')
+const localeSelect = requiredElement<HTMLSelectElement>('#locale')
 
 const knowledgeUrl = import.meta.env.VITE_KNOWLEDGE_URL || '/sample-knowledge.json'
 const guideTitle = import.meta.env.VITE_GUIDE_TITLE || 'Sample Knowledge Guide'
@@ -47,9 +49,17 @@ async function loadKnowledge(): Promise<void> {
   entries = body
 }
 
+function selectedLocale(): Locale {
+  return localeSelect.value === 'en' ? 'en' : 'ja'
+}
+
 function render(query: string): void {
-  const result = answerQuery(entries, query)
+  const locale = selectedLocale()
+  const result = answerQuery(entries, query, locale)
   answer.textContent = result.answer
+  resultSummary.textContent = result.sources.length
+    ? `${result.sources.length} public ${locale.toUpperCase()} source${result.sources.length === 1 ? '' : 's'} matched`
+    : ''
   sources.replaceChildren()
   for (const entry of result.sources) {
     const item = document.createElement('li')
@@ -67,10 +77,17 @@ form.addEventListener('submit', (event) => {
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-question]')) {
   button.addEventListener('click', () => {
     const value = button.dataset.question ?? ''
+    const locale = button.dataset.locale
+    if (locale === 'ja' || locale === 'en') localeSelect.value = locale
     question.value = value
     render(value)
   })
 }
+
+localeSelect.addEventListener('change', () => {
+  const value = question.value.trim()
+  if (value) render(value)
+})
 
 loadKnowledge().catch((error: unknown) => {
   answer.textContent = error instanceof Error

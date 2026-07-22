@@ -53,6 +53,11 @@ describe('knowledge ranking', () => {
     expect(ranked.map((item) => item.entry.id)).toEqual(['arrival-en'])
   })
 
+  it('prefers an exact title phrase over partial token matches', () => {
+    const ranked = rankEntries(entries, '静かな時間')
+    expect(ranked[0]?.entry.id).toBe('quiet')
+  })
+
   it('provides a safe fallback', () => {
     const result = answerQuery(entries, '該当しない質問')
     expect(result.sources).toEqual([])
